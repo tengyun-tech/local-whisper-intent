@@ -7,7 +7,7 @@ export interface SpeechSettings {
   localWhisperModelPath?: string;
 }
 
-export type TaskGroup = 'inbox' | 'today' | 'upcoming' | 'done' | string;
+export type TaskGroup = 'today' | 'upcoming' | 'someday';
 
 export interface TaskDateRef {
   id?: string;
