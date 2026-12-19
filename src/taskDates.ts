@@ -86,7 +86,7 @@ export function taskDateAnchor(task: TaskItem): Date {
   return new Date(task.createdAt ?? task.updatedAt ?? NaN);
 }
 
-export function taskForCalendar(task: TaskItem, now = new Date()): TaskItem {
+export function taskForCalendar<T extends TaskItem>(task: T, now = new Date()): T {
   return normalizeTaskDue(task, taskDateAnchor(task), now);
 }
 
@@ -96,10 +96,10 @@ export function taskDueDate(task: TaskItem): string {
 }
 
 /** Keep overdue work visible, but don't count past completions in today's progress. */
-export function dailyTaskSummary(tasks: TaskItem[], now = new Date()) {
+export function dailyTaskSummary<T extends TaskItem>(tasks: T[], now = new Date()) {
   const today = formatLocalDate(now);
-  const pendingToday: TaskItem[] = [];
-  const completedToday: TaskItem[] = [];
+  const pendingToday: T[] = [];
+  const completedToday: T[] = [];
   for (const task of tasks) {
     const due = taskDueDate(task);
     if (task.completed) {
